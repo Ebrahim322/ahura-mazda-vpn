@@ -1,0 +1,11 @@
+node_modules/
+dist/
+offline/
+Talayar.html
+.preview/
+.vite/
+*.local
+.env
+.env.*
+!.env.example
+.DS_Store
