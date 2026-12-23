@@ -3,10 +3,10 @@ name: Build BrawlRoute APK
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - 'BrawlRoute/**'
       - '.github/workflows/brawlroute-apk.yml'
-    branches: [main]
 
 permissions:
   contents: read
@@ -20,9 +20,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
-      - name: Install Android SDK 35
-        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Install Android SDK packages
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
