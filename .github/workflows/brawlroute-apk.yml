@@ -34,3 +34,5 @@ jobs:
           name: BrawlRoute-debug-apk
           path: BrawlRoute/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+# Rebuild after enabling core library desugaring.
