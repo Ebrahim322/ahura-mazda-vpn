@@ -26,7 +26,7 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.7'
+          gradle-version: '8.9'
       - name: Build BrawlRoute debug APK
         run: gradle --no-daemon -p BrawlRoute :app:assembleDebug
       - uses: actions/upload-artifact@v4
